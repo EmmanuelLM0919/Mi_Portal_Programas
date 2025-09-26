@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Calculadoras</title>
+    <link rel="stylesheet" href="style_port.css">
+
+    <style>
+    </style>
+</head>
+
+<body>
+    <!-- Portal Principal -->
+    <div id="portal-main" class="portal-container">
+        <h1>🧮 Portal de Calculadoras</h1>
+        <p class="subtitle">Selecciona la calculadora que necesites</p>
+
+        <div class="calculators-grid">
+            <div class="calculator-card" onclick="showCalculator('nomina')">
+                <div class="calculator-icon">💰</div>
+                <div class="calculator-title">Registro de Nómina</div>
+                <div class="calculator-description">Calcula salarios, horas extras, deducciones y pagos finales de
+                    empleados</div>
+                <button class="calculator-button">Abrir</button>
+            </div>
+
+            <div class="calculator-card" onclick="showCalculator('funcional')">
+                <div class="calculator-icon">🔢</div>
+                <div class="calculator-title">Calculadora Funcional</div>
+                <div class="calculator-description">Calculadora completa con operaciones básicas y funciones avanzadas
+                </div>
+                <button class="calculator-button">Abrir</button>
+            </div>
+
+            <div class="calculator-card" onclick="showCalculator('cuadrado')">
+                <div class="calculator-icon">²</div>
+                <div class="calculator-title">Calculadora de Cuadrado</div>
+                <div class="calculator-description">Calcula cuadrados y muestra una lista de potencias</div>
+                <button class="calculator-button">Abrir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculadora de Nómina -->
+    <div id="calc-nomina" class="calculator-app">
+        <button class="back-button" onclick="showPortal()" style="display: block;">← Regresar al Portal</button>
+        <div class="nomina-container">
+            <h2>Registro de Nómina</h2>
+            <form id="nominaForm">
+                <label>ID Empleado:</label>
+                <input type="text" id="idEmpleado">
+
+                <label>Nombre:</label>
+                <input type="text" id="nombre">
+
+                <label>Horas trabajadas (semana):</label>
+                <input type="number" id="horas">
+
+                <label>Costo por hora:</label>
+                <input type="number" id="costo">
+
+                <label>Horas Normales:</label>
+                <input type="text" id="horasNormales" disabled>
+
+                <label>Horas Extras:</label>
+                <input type="text" id="horasExtras" disabled>
+
+                <label>Subtotal:</label>
+                <input type="text" id="subtotal" disabled>
+
+                <label>ISPT (10%):</label>
+                <input type="text" id="ispt" disabled>
+
+                <label>Monto a Pagar:</label>
+                <input type="text" id="pago" disabled>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-calc" onclick="calcularNomina()">Calcular</button>
+                    <button type="reset" class="btn-clear">Limpiar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Calculadora Funcional -->
+    <div id="calc-funcional" class="calculator-app">
+        <button class="back-button" onclick="showPortal()" style="display: block;">← Regresar al Portal</button>
+        <div class="calc">
+            <div class="screen">
+                <div class="expr" id="expression"></div>
+                <div class="result" id="result">0</div>
+            </div>
+            <div class="keys" id="keys">
+                <button class="clear small" data-action="clear">C</button>
+                <button class="small" data-action="back">⌫</button>
+                <button class="small" data-action="percent">%</button>
+                <button class="op" data-value="/">÷</button>
+
+                <button data-value="7">7</button>
+                <button data-value="8">8</button>
+                <button data-value="9">9</button>
+                <button class="op" data-value="*">×</button>
+
+                <button data-value="4">4</button>
+                <button data-value="5">5</button>
+                <button data-value="6">6</button>
+                <button class="op" data-value="-">−</button>
+
+                <button data-value="1">1</button>
+                <button data-value="2">2</button>
+                <button data-value="3">3</button>
+                <button class="op" data-value="+">+</button>
+
+                <button data-value="0">0</button>
+                <button data-value=".">.</button>
+                <button class="equal" data-action="calculate">=</button>
+                <button class="small" data-action="neg">±</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculadora de Cuadrado -->
+    <div id="calc-cuadrado" class="calculator-app">
+        <button class="back-button" onclick="showPortal()" style="display: block;">← Regresar al Portal</button>
+        <div class="cuad-card">
+            <h2>Calculadora de Cuadrado</h2>
+            <form onsubmit="return false;">
+                <input type="number" id="num1" placeholder="Ingrese un número">
+                <input type="text" id="resultado" placeholder="Resultado" readonly>
+                <button type="button" onclick="cuadrado()">Imprimir Cuadrado</button>
+            </form>
+            <div id="lista" class="cuad-lista"></div>
+        </div>
+    </div>
+    <script src="script_port.js"></script>
+</body>
+
+</html>
